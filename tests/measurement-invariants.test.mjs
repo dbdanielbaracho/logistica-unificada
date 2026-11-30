@@ -2,18 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 // Technical measurement only. No commercial action IDs are generated.
-function measure(expected, rows) {
-  if (!Array.isArray(expected) || expected.length !== 107 || new Set(expected).size !== 107 ||
-      expected.some(id => typeof id !== 'string' || !id.trim()) || !Array.isArray(rows) || rows.length !== expected.length) return null;
-  const ids = new Set(expected);
-  for (const row of rows) {
-    if (!row || !ids.delete(row.id) || !['accepted','pending','blocked'].includes(row.status)) return null;
-    if (row.status === 'accepted' && !['source','implementation','positiveTest','negativeTest','boundaryTest','ci','deployment','approval'].every(k => typeof row[k] === 'string' && row[k].trim())) return null;
-  }
-  if (ids.size) return null;
-  const completed = 100 * rows.filter(r => r.status === 'accepted').length / expected.length;
-  return { completed, remaining: 100 - completed };
-}
+import { measure } from '../scripts/measure-acceptance.mjs';
 const ids = Array.from({length:107}, (_,i)=>'synthetic-'+i);
 const pending = () => ids.map(id=>({id,status:'pending'}));
 const accepted = id => ({id,status:'accepted',source:'fixture',implementation:'fixture',positiveTest:'fixture',negativeTest:'fixture',boundaryTest:'fixture',ci:'fixture',deployment:'fixture',approval:'fixture'});
