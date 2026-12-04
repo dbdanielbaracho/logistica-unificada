@@ -1,0 +1,3 @@
+# AT-2026-12-03 — Limites da medição
+
+Causa raiz: arredondamento a duas casas pode produzir 100% com requisito pendente ou 0% com requisito aceito em inventários grandes. Correção: limitar resultados intermediários a 0,01–99,99; extremos somente quando exatos. Teste de regressão: 20.001 registros sintéticos, um aceito, um pendente e todos aceitos. CI e merge pendentes. Sem impacto comercial, telas ou dados pessoais. Referência: lib/acceptance-metric.mjs, PR #91. Mestre integral ainda não localizado na primeira busca de biblioteca; não inferir requisitos. Próxima alternativa: busca por título simplificado e leitura da fonte controlada. PR #70: busca textual sem resultado, não comprova estado.
