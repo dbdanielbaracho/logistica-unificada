@@ -18,3 +18,12 @@ test('complete synthetic inventory yields complementary percentages', () => {
     assert.equal(result.completed,Math.round(n/30*10000)/100);
   }
 });
+
+test('rounding never hides an outstanding or accepted requirement', () => {
+  const n = 20001;
+  const pending = Array.from({length:n}, (_,i)=>({id:`synthetic-large-${i}`,source:'fixture',status:'pending'}));
+  const accept = r => ({...r,status:'accepted',commit:'fixture',test:'fixture',deployment:'fixture',acceptance:'fixture'});
+  assert.deepEqual(measureAcceptance([accept(pending[0]),...pending.slice(1)],n),{completed:0.01,remaining:99.99});
+  assert.deepEqual(measureAcceptance([...pending.slice(0,-1).map(accept),pending[n-1]],n),{completed:99.99,remaining:0.01});
+  assert.deepEqual(measureAcceptance(pending.map(accept),n),{completed:100,remaining:0});
+});
