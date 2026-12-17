@@ -38,6 +38,13 @@ test('Next HTTP + PostgreSQL: 30 fixture accounts, profile authorization and rev
     assert.equal(page.status,200);
     assert.match(await page.text(), /Simulação isolada/);
     assert.equal((await get()).status,401);
+    const freightURL=origin+'/api/fixture/freights';
+    const freightQuery=new URLSearchParams({origem:'Origem fictícia',raio:'100'}).toString();
+    const searchFreight=(cookie,query=freightQuery)=>fetch(freightURL+'?'+query,{headers:cookie?{cookie}:{},signal:AbortSignal.timeout(15000)});
+    assert.equal((await searchFreight()).status,401);
+    const freightPage=await fetch(origin+'/simulacao/fretes',{signal:AbortSignal.timeout(15000)});
+    assert.equal(freightPage.status,200);
+    assert.match(await freightPage.text(),/Buscar fretes/);
     const cookies = new Set();
     for (const fixture of fixtureAccounts) {
       const response=await mutate('POST',{body:{login:fixture.login,password:fixture.password}});
@@ -56,7 +63,16 @@ test('Next HTTP + PostgreSQL: 30 fixture accounts, profile authorization and rev
         const result=await get(cookie,'?area='+role);
         assert.equal(result.status,fixture.areas.includes(role)?200:403,fixture.id+' '+role);
       }
+      const freights=await searchFreight(cookie);
+      assert.equal(freights.status,fixture.areas.includes('caminhoneiro')?200:403);
+      if(freights.ok){
+        const data=await freights.json();
+        assert.equal(data.simulacao,true);assert.ok(data.fretes.length>0);
+        assert.equal((await searchFreight(cookie,'id='+data.fretes[0].id)).status,200);
+        assert.equal((await searchFreight(cookie,freightQuery+'&raio=50')).status,400);
+      }
       assert.equal((await mutate('DELETE',{cookie})).status,200);
+      assert.equal((await searchFreight(cookie)).status,401);
       assert.equal((await get(cookie)).status,401);
     }
     assert.equal(cookies.size,30);

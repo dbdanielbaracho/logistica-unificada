@@ -1,0 +1,8 @@
+# AT-2026-12-17-03 — Busca C02 e detalhe C03 em HTTP e tela
+
+Mestre v19: Jornada 09 (C01 Buscar fretes → C02, C02 Aplicar filtros → C02, Ver frete → C03, C03 Voltar à busca → C02); seção 22 e catálogo P02, EV-001/004/006. Base #95 e #96 integrada; #95 deploy Railway 5a786677-ed46-4727-9b2e-1ea0ebf36009 SUCCESS, commit c4bd25a9. #96 Quality gates #202, PostgreSQL sessões #42 e PostgreSQL busca #1 SUCCESS; merge e979e17. C02/C03 somente simulação; nenhum aceite/negociação C04 nem campos privados inventados.
+
+- Integra o serviço de pesquisa e detalhe PostgreSQL ao endpoint GET /api/fixture/freights: sessão válida e papel caminhoneiro verificados no servidor em toda requisição. 401 ausente/revogada, 403 outros papéis, 400 filtros inválidos/duplicados, 404 ID não encontrado, 503 falha de infraestrutura. Cache proibido. Não usa banco real ou DATABASE_URL.
+- Tela /simulacao/fretes acessível pela área caminhoneiro em G03; busca, resultados, vazio, erro, detalhe, retorno aos filtros preservados. Estados de simulação explícitos. Área e filtros de veículos/carrocerias/tipo de carga comprovados; locais fictícios. Sem oferta real, pagamento, contato ou contratação.
+- Seed aditivo agora carrega os 30 fretes e as 30 contas no banco descartável; respeita o mesmo bloqueio de ambiente. 30 casos de busca reutilizados; teste HTTP local 1/1 aprovado. CI Next em PostgreSQL testa os 30 logins, acesso cruzado aos fretes, detalhe, filtro duplicado e revogação. CI e merge são controles obrigatórios.
+- C02/C03 avançam para interface/API persistidas em simulação; não declarar jornada 09 integral ou aplicação mobile nativa pronta. C01 completo, C04, geolocalização real e publicação E02–E05 pendentes.
