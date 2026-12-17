@@ -61,6 +61,7 @@ export default function FixtureAccount() {
         <button type="button" className="tile" key={value} disabled={busy}
           aria-pressed={area === value} onClick={() => selectArea(value)}>{labels[value]}</button>)}</div>
       {area && <p role="status">Acesso autorizado: {labels[area]} (simulação).</p>}
+      {area === 'caminhoneiro' && <a className="tile" href="/simulacao/fretes">Buscar fretes</a>}
       <button type="button" className="back" disabled={busy} onClick={leave}>Sair</button>
     </> : <form onSubmit={enter}>
       <label htmlFor="fixture-login">E-mail fictício</label>
