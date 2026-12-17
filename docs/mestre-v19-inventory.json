@@ -1,0 +1,1329 @@
+{
+  "version": "19.0",
+  "source": {
+    "file": "Documento_Mestre_Logistica_Unificada_v19_Diagnostico_e_Fechamento.docx",
+    "libraryFileId": "libfile_52c4a427a5648191b2ed31cdfe61210e",
+    "textPages": 60,
+    "textLines": 2840,
+    "readDate": "2026-12-17"
+  },
+  "scope": {
+    "journeys": 17,
+    "screens": 43,
+    "actions": 107
+  },
+  "journeys": [
+    {
+      "id": "01",
+      "title": "Publicar frete e consultar propostas",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "E01",
+          "action": "Publicar frete → E02"
+        },
+        {
+          "step": 2,
+          "screen": "E02",
+          "action": "Revisar anúncio → E03"
+        },
+        {
+          "step": 3,
+          "screen": "E03",
+          "action": "Publicar frete → E04"
+        },
+        {
+          "step": 4,
+          "screen": "E04",
+          "action": "Abrir proposta → E05"
+        },
+        {
+          "step": 5,
+          "screen": "E05",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Buscar veículo",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "E01",
+          "action": "Buscar veículos → E06"
+        },
+        {
+          "step": 2,
+          "screen": "E06",
+          "action": "Abrir veículo → E07"
+        },
+        {
+          "step": 3,
+          "screen": "E07",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Contratar motorista",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "E01",
+          "action": "Contratar motorista → E08"
+        },
+        {
+          "step": 2,
+          "screen": "E08",
+          "action": "Revisar contrato → E09"
+        },
+        {
+          "step": 3,
+          "screen": "E09",
+          "action": "Publicar contrato → E10"
+        },
+        {
+          "step": 4,
+          "screen": "E10",
+          "action": "Ver profissional → E11"
+        },
+        {
+          "step": 5,
+          "screen": "E11",
+          "action": "Selecionar profissional → E15"
+        },
+        {
+          "step": 6,
+          "screen": "E15",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Contratar ajudante",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "E01",
+          "action": "Contratar ajudante → E12"
+        },
+        {
+          "step": 2,
+          "screen": "E12",
+          "action": "Revisar solicitação → E13"
+        },
+        {
+          "step": 3,
+          "screen": "E13",
+          "action": "Publicar solicitação → E14"
+        },
+        {
+          "step": 4,
+          "screen": "E14",
+          "action": "Selecionar → E15"
+        },
+        {
+          "step": 5,
+          "screen": "E15",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Financeiro de fretes",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "E01",
+          "action": "Financeiro → E16"
+        },
+        {
+          "step": 2,
+          "screen": "E16",
+          "action": "Fretes: planos e cobrança → E18"
+        },
+        {
+          "step": 3,
+          "screen": "E18",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Financeiro de motoristas/ajudantes",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "E01",
+          "action": "Financeiro → E16"
+        },
+        {
+          "step": 2,
+          "screen": "E16",
+          "action": "Profissionais: créditos → E17"
+        },
+        {
+          "step": 3,
+          "screen": "E17",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Faturamento do transporte",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "E01",
+          "action": "Financeiro → E16"
+        },
+        {
+          "step": 2,
+          "screen": "E16",
+          "action": "Faturamento do transporte → E20"
+        },
+        {
+          "step": 3,
+          "screen": "E20",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Consultar operação e contrato",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "E01",
+          "action": "Operações → E19"
+        },
+        {
+          "step": 2,
+          "screen": "E19",
+          "action": "Abrir contrato → E15"
+        },
+        {
+          "step": 3,
+          "screen": "E15",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Buscar e negociar frete",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "C01",
+          "action": "Buscar fretes → C02"
+        },
+        {
+          "step": 2,
+          "screen": "C02",
+          "action": "Ver frete → C03"
+        },
+        {
+          "step": 3,
+          "screen": "C03",
+          "action": "Negociar / contato → C04"
+        },
+        {
+          "step": 4,
+          "screen": "C04",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Consultar recebimento",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "C01",
+          "action": "Recebimentos → C06"
+        },
+        {
+          "step": 2,
+          "screen": "C06",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Cadastrar/consultar veículo",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "C01",
+          "action": "Meu veículo → C05"
+        },
+        {
+          "step": 2,
+          "screen": "C05",
+          "action": "Documentos → G05"
+        },
+        {
+          "step": 3,
+          "screen": "G05",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Encontrar e candidatar-se",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "M01",
+          "action": "Buscar contratos → M02"
+        },
+        {
+          "step": 2,
+          "screen": "M02",
+          "action": "Ver contrato → M03"
+        },
+        {
+          "step": 3,
+          "screen": "M03",
+          "action": "Candidatar-se → M04"
+        },
+        {
+          "step": 4,
+          "screen": "M04",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Contrato e recebimento",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "M01",
+          "action": "Contratos → M05"
+        },
+        {
+          "step": 2,
+          "screen": "M05",
+          "action": "Consultar recebimento → M06"
+        },
+        {
+          "step": 3,
+          "screen": "M06",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Encontrar diária e candidatar-se",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "H01",
+          "action": "Buscar diárias → H02"
+        },
+        {
+          "step": 2,
+          "screen": "H02",
+          "action": "Ver diária → H03"
+        },
+        {
+          "step": 3,
+          "screen": "H03",
+          "action": "Candidatar-se → H04"
+        },
+        {
+          "step": 4,
+          "screen": "H04",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Consultar diária e ganhos",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "H01",
+          "action": "Candidaturas → H04"
+        },
+        {
+          "step": 2,
+          "screen": "H04",
+          "action": "Ganhos → H05"
+        },
+        {
+          "step": 3,
+          "screen": "H05",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Cadastrar conta e documentos",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "G01",
+          "action": "Criar conta → G02"
+        },
+        {
+          "step": 2,
+          "screen": "G02",
+          "action": "Continuar → G03"
+        },
+        {
+          "step": 3,
+          "screen": "G03",
+          "action": "Ação correspondente → G04"
+        },
+        {
+          "step": 4,
+          "screen": "G04",
+          "action": "Documentos → G05"
+        },
+        {
+          "step": 5,
+          "screen": "G05",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Consultar suporte",
+      "steps": [
+        {
+          "step": 1,
+          "screen": "G04",
+          "action": "Suporte → G06"
+        },
+        {
+          "step": 2,
+          "screen": "G06",
+          "action": "Concluir / consultar resultado"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "G01-01",
+      "source": "Mestre v19, especificação de tela G01",
+      "screen": "G01",
+      "action": "Entrar",
+      "destination": "G03",
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 95,
+        "test": "tests/fixture-session-next.test.mjs",
+        "limit": "Teste HTTP de entrada e áreas, não clique/navegação E2E nem produção",
+        "commit": "c4bd25a9a767cfd0eb0236765a775c71b814ffc5",
+        "ci": "Quality gates #200 SUCCESS; PostgreSQL session integration #40 SUCCESS"
+      }
+    },
+    {
+      "id": "G01-02",
+      "source": "Mestre v19, especificação de tela G01",
+      "screen": "G01",
+      "action": "Criar conta",
+      "destination": "G02",
+      "status": "pending"
+    },
+    {
+      "id": "G01-03",
+      "source": "Mestre v19, especificação de tela G01",
+      "screen": "G01",
+      "action": "Recuperar acesso",
+      "destination": "G01",
+      "status": "pending"
+    },
+    {
+      "id": "G02-01",
+      "source": "Mestre v19, especificação de tela G02",
+      "screen": "G02",
+      "action": "Continuar",
+      "destination": "G03",
+      "status": "pending"
+    },
+    {
+      "id": "G02-02",
+      "source": "Mestre v19, especificação de tela G02",
+      "screen": "G02",
+      "action": "Voltar",
+      "destination": "G01",
+      "status": "pending"
+    },
+    {
+      "id": "G03-01",
+      "source": "Mestre v19, especificação de tela G03",
+      "screen": "G03",
+      "action": "Empresa",
+      "destination": "E01",
+      "status": "pending"
+    },
+    {
+      "id": "G03-02",
+      "source": "Mestre v19, especificação de tela G03",
+      "screen": "G03",
+      "action": "Caminhoneiro",
+      "destination": "C01",
+      "status": "pending"
+    },
+    {
+      "id": "G03-03",
+      "source": "Mestre v19, especificação de tela G03",
+      "screen": "G03",
+      "action": "Motorista",
+      "destination": "M01",
+      "status": "pending"
+    },
+    {
+      "id": "G03-04",
+      "source": "Mestre v19, especificação de tela G03",
+      "screen": "G03",
+      "action": "Ajudante",
+      "destination": "H01",
+      "status": "pending"
+    },
+    {
+      "id": "G04-01",
+      "source": "Mestre v19, especificação de tela G04",
+      "screen": "G04",
+      "action": "Documentos",
+      "destination": "G05",
+      "status": "pending"
+    },
+    {
+      "id": "G04-02",
+      "source": "Mestre v19, especificação de tela G04",
+      "screen": "G04",
+      "action": "Suporte",
+      "destination": "G06",
+      "status": "pending"
+    },
+    {
+      "id": "G04-03",
+      "source": "Mestre v19, especificação de tela G04",
+      "screen": "G04",
+      "action": "Trocar área",
+      "destination": "G03",
+      "status": "pending"
+    },
+    {
+      "id": "G05-01",
+      "source": "Mestre v19, especificação de tela G05",
+      "screen": "G05",
+      "action": "Enviar documento",
+      "destination": "G05",
+      "status": "pending"
+    },
+    {
+      "id": "G05-02",
+      "source": "Mestre v19, especificação de tela G05",
+      "screen": "G05",
+      "action": "Voltar à conta",
+      "destination": "G04",
+      "status": "pending"
+    },
+    {
+      "id": "G06-01",
+      "source": "Mestre v19, especificação de tela G06",
+      "screen": "G06",
+      "action": "Abrir atendimento",
+      "destination": "G06",
+      "status": "pending"
+    },
+    {
+      "id": "G06-02",
+      "source": "Mestre v19, especificação de tela G06",
+      "screen": "G06",
+      "action": "Minha conta",
+      "destination": "G04",
+      "status": "pending"
+    },
+    {
+      "id": "E01-01",
+      "source": "Mestre v19, especificação de tela E01",
+      "screen": "E01",
+      "action": "Publicar frete",
+      "destination": "E02",
+      "status": "pending"
+    },
+    {
+      "id": "E01-02",
+      "source": "Mestre v19, especificação de tela E01",
+      "screen": "E01",
+      "action": "Buscar veículos",
+      "destination": "E06",
+      "status": "pending"
+    },
+    {
+      "id": "E01-03",
+      "source": "Mestre v19, especificação de tela E01",
+      "screen": "E01",
+      "action": "Contratar motorista",
+      "destination": "E08",
+      "status": "pending"
+    },
+    {
+      "id": "E01-04",
+      "source": "Mestre v19, especificação de tela E01",
+      "screen": "E01",
+      "action": "Contratar ajudante",
+      "destination": "E12",
+      "status": "pending"
+    },
+    {
+      "id": "E01-05",
+      "source": "Mestre v19, especificação de tela E01",
+      "screen": "E01",
+      "action": "Operações",
+      "destination": "E19",
+      "status": "pending"
+    },
+    {
+      "id": "E01-06",
+      "source": "Mestre v19, especificação de tela E01",
+      "screen": "E01",
+      "action": "Financeiro",
+      "destination": "E16",
+      "status": "pending"
+    },
+    {
+      "id": "E01-07",
+      "source": "Mestre v19, especificação de tela E01",
+      "screen": "E01",
+      "action": "Minha conta",
+      "destination": "G04",
+      "status": "pending"
+    },
+    {
+      "id": "E02-01",
+      "source": "Mestre v19, especificação de tela E02",
+      "screen": "E02",
+      "action": "Revisar anúncio",
+      "destination": "E03",
+      "status": "pending"
+    },
+    {
+      "id": "E02-02",
+      "source": "Mestre v19, especificação de tela E02",
+      "screen": "E02",
+      "action": "Cancelar",
+      "destination": "E01",
+      "status": "pending"
+    },
+    {
+      "id": "E03-01",
+      "source": "Mestre v19, especificação de tela E03",
+      "screen": "E03",
+      "action": "Publicar frete",
+      "destination": "E04",
+      "status": "pending"
+    },
+    {
+      "id": "E03-02",
+      "source": "Mestre v19, especificação de tela E03",
+      "screen": "E03",
+      "action": "Editar dados",
+      "destination": "E02",
+      "status": "pending"
+    },
+    {
+      "id": "E04-01",
+      "source": "Mestre v19, especificação de tela E04",
+      "screen": "E04",
+      "action": "Abrir proposta",
+      "destination": "E05",
+      "status": "pending"
+    },
+    {
+      "id": "E04-02",
+      "source": "Mestre v19, especificação de tela E04",
+      "screen": "E04",
+      "action": "Voltar ao painel",
+      "destination": "E01",
+      "status": "pending"
+    },
+    {
+      "id": "E05-01",
+      "source": "Mestre v19, especificação de tela E05",
+      "screen": "E05",
+      "action": "Voltar às propostas",
+      "destination": "E04",
+      "status": "pending"
+    },
+    {
+      "id": "E05-02",
+      "source": "Mestre v19, especificação de tela E05",
+      "screen": "E05",
+      "action": "Operações",
+      "destination": "E19",
+      "status": "pending"
+    },
+    {
+      "id": "E06-01",
+      "source": "Mestre v19, especificação de tela E06",
+      "screen": "E06",
+      "action": "Abrir veículo",
+      "destination": "E07",
+      "status": "pending"
+    },
+    {
+      "id": "E06-02",
+      "source": "Mestre v19, especificação de tela E06",
+      "screen": "E06",
+      "action": "Limpar filtros",
+      "destination": "E06",
+      "status": "pending"
+    },
+    {
+      "id": "E06-03",
+      "source": "Mestre v19, especificação de tela E06",
+      "screen": "E06",
+      "action": "Voltar",
+      "destination": "E01",
+      "status": "pending"
+    },
+    {
+      "id": "E07-01",
+      "source": "Mestre v19, especificação de tela E07",
+      "screen": "E07",
+      "action": "Contato",
+      "destination": "E05",
+      "status": "pending"
+    },
+    {
+      "id": "E07-02",
+      "source": "Mestre v19, especificação de tela E07",
+      "screen": "E07",
+      "action": "Voltar à busca",
+      "destination": "E06",
+      "status": "pending"
+    },
+    {
+      "id": "E08-01",
+      "source": "Mestre v19, especificação de tela E08",
+      "screen": "E08",
+      "action": "Revisar contrato",
+      "destination": "E09",
+      "status": "pending"
+    },
+    {
+      "id": "E08-02",
+      "source": "Mestre v19, especificação de tela E08",
+      "screen": "E08",
+      "action": "Cancelar",
+      "destination": "E01",
+      "status": "pending"
+    },
+    {
+      "id": "E09-01",
+      "source": "Mestre v19, especificação de tela E09",
+      "screen": "E09",
+      "action": "Publicar contrato",
+      "destination": "E10",
+      "status": "pending"
+    },
+    {
+      "id": "E09-02",
+      "source": "Mestre v19, especificação de tela E09",
+      "screen": "E09",
+      "action": "Editar",
+      "destination": "E08",
+      "status": "pending"
+    },
+    {
+      "id": "E10-01",
+      "source": "Mestre v19, especificação de tela E10",
+      "screen": "E10",
+      "action": "Ver profissional",
+      "destination": "E11",
+      "status": "pending"
+    },
+    {
+      "id": "E10-02",
+      "source": "Mestre v19, especificação de tela E10",
+      "screen": "E10",
+      "action": "Contratos",
+      "destination": "E15",
+      "status": "pending"
+    },
+    {
+      "id": "E11-01",
+      "source": "Mestre v19, especificação de tela E11",
+      "screen": "E11",
+      "action": "Selecionar profissional",
+      "destination": "E15",
+      "status": "pending"
+    },
+    {
+      "id": "E11-02",
+      "source": "Mestre v19, especificação de tela E11",
+      "screen": "E11",
+      "action": "Voltar aos candidatos",
+      "destination": "E10",
+      "status": "pending"
+    },
+    {
+      "id": "E12-01",
+      "source": "Mestre v19, especificação de tela E12",
+      "screen": "E12",
+      "action": "Revisar solicitação",
+      "destination": "E13",
+      "status": "pending"
+    },
+    {
+      "id": "E12-02",
+      "source": "Mestre v19, especificação de tela E12",
+      "screen": "E12",
+      "action": "Cancelar",
+      "destination": "E01",
+      "status": "pending"
+    },
+    {
+      "id": "E13-01",
+      "source": "Mestre v19, especificação de tela E13",
+      "screen": "E13",
+      "action": "Publicar solicitação",
+      "destination": "E14",
+      "status": "pending"
+    },
+    {
+      "id": "E13-02",
+      "source": "Mestre v19, especificação de tela E13",
+      "screen": "E13",
+      "action": "Editar",
+      "destination": "E12",
+      "status": "pending"
+    },
+    {
+      "id": "E14-01",
+      "source": "Mestre v19, especificação de tela E14",
+      "screen": "E14",
+      "action": "Selecionar",
+      "destination": "E15",
+      "status": "pending"
+    },
+    {
+      "id": "E14-02",
+      "source": "Mestre v19, especificação de tela E14",
+      "screen": "E14",
+      "action": "Voltar",
+      "destination": "E13",
+      "status": "pending"
+    },
+    {
+      "id": "E15-01",
+      "source": "Mestre v19, especificação de tela E15",
+      "screen": "E15",
+      "action": "Acompanhar",
+      "destination": "E15",
+      "status": "pending"
+    },
+    {
+      "id": "E15-02",
+      "source": "Mestre v19, especificação de tela E15",
+      "screen": "E15",
+      "action": "Finalizar serviço",
+      "destination": "E17",
+      "status": "pending"
+    },
+    {
+      "id": "E15-03",
+      "source": "Mestre v19, especificação de tela E15",
+      "screen": "E15",
+      "action": "Contratos",
+      "destination": "E19",
+      "status": "pending"
+    },
+    {
+      "id": "E16-01",
+      "source": "Mestre v19, especificação de tela E16",
+      "screen": "E16",
+      "action": "Fretes: planos e cobrança",
+      "destination": "E18",
+      "status": "pending"
+    },
+    {
+      "id": "E16-02",
+      "source": "Mestre v19, especificação de tela E16",
+      "screen": "E16",
+      "action": "Profissionais: créditos",
+      "destination": "E17",
+      "status": "pending"
+    },
+    {
+      "id": "E16-03",
+      "source": "Mestre v19, especificação de tela E16",
+      "screen": "E16",
+      "action": "Faturamento do transporte",
+      "destination": "E20",
+      "status": "pending"
+    },
+    {
+      "id": "E16-04",
+      "source": "Mestre v19, especificação de tela E16",
+      "screen": "E16",
+      "action": "Início",
+      "destination": "E01",
+      "status": "pending"
+    },
+    {
+      "id": "E17-01",
+      "source": "Mestre v19, especificação de tela E17",
+      "screen": "E17",
+      "action": "Ver contrato",
+      "destination": "E15",
+      "status": "pending"
+    },
+    {
+      "id": "E17-02",
+      "source": "Mestre v19, especificação de tela E17",
+      "screen": "E17",
+      "action": "Voltar ao financeiro",
+      "destination": "E16",
+      "status": "pending"
+    },
+    {
+      "id": "E18-01",
+      "source": "Mestre v19, especificação de tela E18",
+      "screen": "E18",
+      "action": "Ver operações",
+      "destination": "E19",
+      "status": "pending"
+    },
+    {
+      "id": "E18-02",
+      "source": "Mestre v19, especificação de tela E18",
+      "screen": "E18",
+      "action": "Voltar ao financeiro",
+      "destination": "E16",
+      "status": "pending"
+    },
+    {
+      "id": "E19-01",
+      "source": "Mestre v19, especificação de tela E19",
+      "screen": "E19",
+      "action": "Abrir frete",
+      "destination": "E04",
+      "status": "pending"
+    },
+    {
+      "id": "E19-02",
+      "source": "Mestre v19, especificação de tela E19",
+      "screen": "E19",
+      "action": "Abrir contrato",
+      "destination": "E15",
+      "status": "pending"
+    },
+    {
+      "id": "E19-03",
+      "source": "Mestre v19, especificação de tela E19",
+      "screen": "E19",
+      "action": "Financeiro",
+      "destination": "E16",
+      "status": "pending"
+    },
+    {
+      "id": "E20-01",
+      "source": "Mestre v19, especificação de tela E20",
+      "screen": "E20",
+      "action": "Consultar faturamento",
+      "destination": "E20",
+      "status": "pending"
+    },
+    {
+      "id": "E20-02",
+      "source": "Mestre v19, especificação de tela E20",
+      "screen": "E20",
+      "action": "Voltar ao financeiro",
+      "destination": "E16",
+      "status": "pending"
+    },
+    {
+      "id": "C01-01",
+      "source": "Mestre v19, especificação de tela C01",
+      "screen": "C01",
+      "action": "Buscar fretes",
+      "destination": "C02",
+      "status": "pending"
+    },
+    {
+      "id": "C01-02",
+      "source": "Mestre v19, especificação de tela C01",
+      "screen": "C01",
+      "action": "Meu veículo",
+      "destination": "C05",
+      "status": "pending"
+    },
+    {
+      "id": "C01-03",
+      "source": "Mestre v19, especificação de tela C01",
+      "screen": "C01",
+      "action": "Minhas viagens",
+      "destination": "C04",
+      "status": "pending"
+    },
+    {
+      "id": "C01-04",
+      "source": "Mestre v19, especificação de tela C01",
+      "screen": "C01",
+      "action": "Recebimentos",
+      "destination": "C06",
+      "status": "pending"
+    },
+    {
+      "id": "C02-01",
+      "source": "Mestre v19, especificação de tela C02",
+      "screen": "C02",
+      "action": "Ver frete",
+      "destination": "C03",
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 97,
+        "test": "tests/fixture-freight-http.test.mjs; tests/fixture-session-next.test.mjs",
+        "limit": "API Next e PostgreSQL validados, interface criada; sem teste de clique E2E nem homologação comercial",
+        "commit": "0fb24c32e46c97416838753dca5a54e098ed19a3",
+        "ci": "Quality gates #204 SUCCESS; PostgreSQL session integration #44 SUCCESS; PostgreSQL fixture freight search #3 SUCCESS"
+      }
+    },
+    {
+      "id": "C02-02",
+      "source": "Mestre v19, especificação de tela C02",
+      "screen": "C02",
+      "action": "Aplicar filtros",
+      "destination": "C02",
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 97,
+        "test": "tests/fixture-freight-http.test.mjs; tests/fixture-session-next.test.mjs",
+        "limit": "API Next e PostgreSQL validados, interface criada; sem teste de clique E2E nem homologação comercial",
+        "commit": "0fb24c32e46c97416838753dca5a54e098ed19a3",
+        "ci": "Quality gates #204 SUCCESS; PostgreSQL session integration #44 SUCCESS; PostgreSQL fixture freight search #3 SUCCESS"
+      }
+    },
+    {
+      "id": "C02-03",
+      "source": "Mestre v19, especificação de tela C02",
+      "screen": "C02",
+      "action": "Início",
+      "destination": "C01",
+      "status": "pending"
+    },
+    {
+      "id": "C03-01",
+      "source": "Mestre v19, especificação de tela C03",
+      "screen": "C03",
+      "action": "Negociar / contato",
+      "destination": "C04",
+      "status": "pending"
+    },
+    {
+      "id": "C03-02",
+      "source": "Mestre v19, especificação de tela C03",
+      "screen": "C03",
+      "action": "Voltar à busca",
+      "destination": "C02",
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 97,
+        "test": "tests/fixture-freight-http.test.mjs; tests/fixture-session-next.test.mjs",
+        "limit": "Interface de retorno implementada; sem teste de clique E2E nem homologação",
+        "commit": "0fb24c32e46c97416838753dca5a54e098ed19a3",
+        "ci": "Quality gates #204 SUCCESS; PostgreSQL session integration #44 SUCCESS; PostgreSQL fixture freight search #3 SUCCESS"
+      }
+    },
+    {
+      "id": "C04-01",
+      "source": "Mestre v19, especificação de tela C04",
+      "screen": "C04",
+      "action": "Ver recebimentos",
+      "destination": "C06",
+      "status": "pending"
+    },
+    {
+      "id": "C04-02",
+      "source": "Mestre v19, especificação de tela C04",
+      "screen": "C04",
+      "action": "Buscar fretes",
+      "destination": "C02",
+      "status": "pending"
+    },
+    {
+      "id": "C05-01",
+      "source": "Mestre v19, especificação de tela C05",
+      "screen": "C05",
+      "action": "Documentos",
+      "destination": "G05",
+      "status": "pending"
+    },
+    {
+      "id": "C05-02",
+      "source": "Mestre v19, especificação de tela C05",
+      "screen": "C05",
+      "action": "Buscar fretes",
+      "destination": "C02",
+      "status": "pending"
+    },
+    {
+      "id": "C06-01",
+      "source": "Mestre v19, especificação de tela C06",
+      "screen": "C06",
+      "action": "Detalhar operação",
+      "destination": "C06",
+      "status": "pending"
+    },
+    {
+      "id": "C06-02",
+      "source": "Mestre v19, especificação de tela C06",
+      "screen": "C06",
+      "action": "Voltar",
+      "destination": "C01",
+      "status": "pending"
+    },
+    {
+      "id": "M01-01",
+      "source": "Mestre v19, especificação de tela M01",
+      "screen": "M01",
+      "action": "Buscar contratos",
+      "destination": "M02",
+      "status": "pending"
+    },
+    {
+      "id": "M01-02",
+      "source": "Mestre v19, especificação de tela M01",
+      "screen": "M01",
+      "action": "Candidaturas",
+      "destination": "M04",
+      "status": "pending"
+    },
+    {
+      "id": "M01-03",
+      "source": "Mestre v19, especificação de tela M01",
+      "screen": "M01",
+      "action": "Contratos",
+      "destination": "M05",
+      "status": "pending"
+    },
+    {
+      "id": "M01-04",
+      "source": "Mestre v19, especificação de tela M01",
+      "screen": "M01",
+      "action": "Recebimentos",
+      "destination": "M06",
+      "status": "pending"
+    },
+    {
+      "id": "M02-01",
+      "source": "Mestre v19, especificação de tela M02",
+      "screen": "M02",
+      "action": "Ver contrato",
+      "destination": "M03",
+      "status": "pending"
+    },
+    {
+      "id": "M02-02",
+      "source": "Mestre v19, especificação de tela M02",
+      "screen": "M02",
+      "action": "Voltar",
+      "destination": "M01",
+      "status": "pending"
+    },
+    {
+      "id": "M03-01",
+      "source": "Mestre v19, especificação de tela M03",
+      "screen": "M03",
+      "action": "Candidatar-se",
+      "destination": "M04",
+      "status": "pending"
+    },
+    {
+      "id": "M03-02",
+      "source": "Mestre v19, especificação de tela M03",
+      "screen": "M03",
+      "action": "Voltar",
+      "destination": "M02",
+      "status": "pending"
+    },
+    {
+      "id": "M04-01",
+      "source": "Mestre v19, especificação de tela M04",
+      "screen": "M04",
+      "action": "Ver contrato selecionado",
+      "destination": "M05",
+      "status": "pending"
+    },
+    {
+      "id": "M04-02",
+      "source": "Mestre v19, especificação de tela M04",
+      "screen": "M04",
+      "action": "Oportunidades",
+      "destination": "M02",
+      "status": "pending"
+    },
+    {
+      "id": "M05-01",
+      "source": "Mestre v19, especificação de tela M05",
+      "screen": "M05",
+      "action": "Consultar recebimento",
+      "destination": "M06",
+      "status": "pending"
+    },
+    {
+      "id": "M05-02",
+      "source": "Mestre v19, especificação de tela M05",
+      "screen": "M05",
+      "action": "Voltar",
+      "destination": "M04",
+      "status": "pending"
+    },
+    {
+      "id": "M06-01",
+      "source": "Mestre v19, especificação de tela M06",
+      "screen": "M06",
+      "action": "Ver contrato",
+      "destination": "M05",
+      "status": "pending"
+    },
+    {
+      "id": "M06-02",
+      "source": "Mestre v19, especificação de tela M06",
+      "screen": "M06",
+      "action": "Início",
+      "destination": "M01",
+      "status": "pending"
+    },
+    {
+      "id": "H01-01",
+      "source": "Mestre v19, especificação de tela H01",
+      "screen": "H01",
+      "action": "Buscar diárias",
+      "destination": "H02",
+      "status": "pending"
+    },
+    {
+      "id": "H01-02",
+      "source": "Mestre v19, especificação de tela H01",
+      "screen": "H01",
+      "action": "Candidaturas",
+      "destination": "H04",
+      "status": "pending"
+    },
+    {
+      "id": "H01-03",
+      "source": "Mestre v19, especificação de tela H01",
+      "screen": "H01",
+      "action": "Meus serviços",
+      "destination": "H04",
+      "status": "pending"
+    },
+    {
+      "id": "H01-04",
+      "source": "Mestre v19, especificação de tela H01",
+      "screen": "H01",
+      "action": "Recebimentos",
+      "destination": "H05",
+      "status": "pending"
+    },
+    {
+      "id": "H02-01",
+      "source": "Mestre v19, especificação de tela H02",
+      "screen": "H02",
+      "action": "Ver diária",
+      "destination": "H03",
+      "status": "pending"
+    },
+    {
+      "id": "H02-02",
+      "source": "Mestre v19, especificação de tela H02",
+      "screen": "H02",
+      "action": "Voltar",
+      "destination": "H01",
+      "status": "pending"
+    },
+    {
+      "id": "H03-01",
+      "source": "Mestre v19, especificação de tela H03",
+      "screen": "H03",
+      "action": "Candidatar-se",
+      "destination": "H04",
+      "status": "pending"
+    },
+    {
+      "id": "H03-02",
+      "source": "Mestre v19, especificação de tela H03",
+      "screen": "H03",
+      "action": "Voltar",
+      "destination": "H02",
+      "status": "pending"
+    },
+    {
+      "id": "H04-01",
+      "source": "Mestre v19, especificação de tela H04",
+      "screen": "H04",
+      "action": "Ganhos",
+      "destination": "H05",
+      "status": "pending"
+    },
+    {
+      "id": "H04-02",
+      "source": "Mestre v19, especificação de tela H04",
+      "screen": "H04",
+      "action": "Buscar diárias",
+      "destination": "H02",
+      "status": "pending"
+    },
+    {
+      "id": "H05-01",
+      "source": "Mestre v19, especificação de tela H05",
+      "screen": "H05",
+      "action": "Minha diária",
+      "destination": "H04",
+      "status": "pending"
+    },
+    {
+      "id": "H05-02",
+      "source": "Mestre v19, especificação de tela H05",
+      "screen": "H05",
+      "action": "Início",
+      "destination": "H01",
+      "status": "pending"
+    }
+  ],
+  "divergences": [
+    {
+      "journey": "16",
+      "step": 3,
+      "screen": "G03",
+      "action": "Ação correspondente → G04",
+      "status": "BLOQUEADO_POR_EVIDENCIA",
+      "note": "A seção de jornadas inclui esta transição genérica, mas G03 lista apenas Empresa, Caminhoneiro, Motorista e Ajudante com destinos E01/C01/M01/H01. Não acrescentar ação fictícia ao inventário de 107; validar navegação a G04."
+    }
+  ],
+  "measurement": {
+    "scope": "Ações documentais; não contempla todos os requisitos técnicos, legais, contratuais e de produção.",
+    "criterion": "accepted requer commit, teste de aceitação, deployment e homologação daquele requisito; evidência parcial não confere aceite.",
+    "overall": null
+  }
+}
