@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createProfessionalSessionBoundary} from '../lib/server/professional-session-boundary.mjs';
+const token=n=>Buffer.alloc(32,n).toString('base64url');
+const cookie=n=>'__Host-session='+token(n);
+const users=['fixture-company','fixture-driver','fixture-helper','fixture-other','real-user'];
+const roles=['empresa','motorista','ajudante','empresa','empresa'];
+const sessions={resolve:async t=>{const i=users.findIndex((_,i)=>token(i+1)===t);return i<0?null:{userId:users[i]};}};
+const accounts={listRoles:async id=>[roles[users.indexOf(id)]]};
+for(const type of ['driver','helper']) for(let i=0;i<30;i++) test(type+' session boundary '+i,async()=>{
+ const execute=createProfessionalSessionBoundary(sessions,accounts);
+ const id='fixture-offer-'+i, professional='fixture-'+type;
+ const input={type,id,actor:{id:'fixture-company',role:'company'}};
+ const publish={...input,action:'publish'},apply={...input,action:'apply'},select={...input,action:'select',professional};
+ const p=type==='driver'?2:3;
+ await assert.rejects(execute(null,publish),/forbidden/);
+ await assert.rejects(execute(cookie(5),publish),/forbidden/);
+ await assert.rejects(execute(cookie(p),publish),/forbidden/);
+ await assert.rejects(execute(cookie(1)+'; '+cookie(2),publish),/forbidden/);
+ await execute(cookie(1),publish);
+ await assert.rejects(execute(cookie(p===2?3:2),apply),/forbidden/);
+ await execute(cookie(p),apply);
+ await assert.rejects(execute(cookie(p),apply),/duplicate/);
+ await assert.rejects(execute(cookie(4),select),/forbidden/);
+ assert.equal((await execute(cookie(1),select)).professional,professional);
+ await assert.rejects(execute(cookie(1),select),/unavailable/);
+});
