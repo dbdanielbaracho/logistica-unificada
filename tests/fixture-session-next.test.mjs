@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fixtureAccounts } from './fixtures/auth-accounts.mjs';
 
-test('Next HTTP + PostgreSQL: 30 fixture accounts, profile authorization and revocation', {
+test('Next HTTP + PostgreSQL: 30 fixture accounts, professional offers, profile authorization and revocation', {
   skip: process.env.FIXTURE_NEXT_TEST !== '1', timeout: 180000
 }, async () => {
   const port = 3100;
@@ -78,6 +78,58 @@ test('Next HTTP + PostgreSQL: 30 fixture accounts, profile authorization and rev
     assert.equal(cookies.size,30);
     assert.equal((await mutate('POST',{body:{login:fixtureAccounts[0].login,password:'incorrect'}})).status,401);
     assert.equal((await mutate('POST',{body:{login:'not-a-fixture@example.invalid',password:'fake'}})).status,400);
+    // Exercise each isolated professional domain through actual Next.js HTTP and PostgreSQL.
+    const professionalURL=origin+'/api/fixture/professionals';
+    const action=(cookie,body,requestOrigin=origin)=>fetch(professionalURL,{method:'POST',
+      headers:{origin:requestOrigin,'content-type':'application/json',...(cookie?{cookie}:{})},
+      body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+    const list=(cookie,type,role)=>fetch(professionalURL+'?'+new URLSearchParams({type,role}),
+      {headers:cookie?{cookie}:{},signal:AbortSignal.timeout(15000)});
+    async function loginRole(index) {
+      const fixture=fixtureAccounts[index];
+      const response=await mutate('POST',{body:{login:fixture.login,password:fixture.password}});
+      assert.equal(response.status,200);
+      return response.headers.get('set-cookie').split(';')[0];
+    }
+    const owner=await loginRole(0), other=await loginRole(4);
+    const driver=await loginRole(2), helper=await loginRole(3);
+    const truck=await loginRole(1);
+    for (const [type,professional,foreign,index,area] of [
+      ['driver',driver,helper,2,'motorista'],['helper',helper,driver,3,'ajudante']
+    ]) {
+      const webpage=await fetch(origin+'/simulacao/profissionais?area='+area,{signal:AbortSignal.timeout(15000)});
+      assert.equal(webpage.status,200);
+      assert.match(await webpage.text(),type==='driver'?/Buscar contratos/:/Buscar diárias/);
+      const id='fixture-http-'+type;
+      const publish={action:'publish',type,id};
+      const apply={action:'apply',type,id};
+      const select={action:'select',type,id,professional:fixtureAccounts[index].id};
+      assert.equal((await list(null,type,'company')).status,401);
+      assert.equal((await list(truck,type,'company')).status,403);
+      assert.equal((await action(null,publish)).status,401);
+      assert.equal((await action(owner,publish,'https://example.invalid')).status,403);
+      assert.equal((await action(owner,{...publish,actor:'fixture-account-30'})).status,400);
+      assert.equal((await action(owner,publish)).status,201);
+      assert.equal((await action(owner,publish)).status,409);
+      assert.deepEqual((await (await list(other,type,'company')).json()).offers,[]);
+      assert.equal((await action(foreign,apply)).status,403);
+      assert.equal((await (await list(professional,type,type)).json()).offers.find(x=>x.id===id).state,'open');
+      assert.equal((await action(professional,apply)).status,200);
+      assert.equal((await action(professional,apply)).status,409);
+      const mine=(await (await list(owner,type,'company')).json()).offers.find(x=>x.id===id);
+      assert.deepEqual(mine.candidates,[fixtureAccounts[index].id]);
+      assert.equal((await action(other,select)).status,403);
+      assert.equal((await action(owner,select)).status,200);
+      assert.equal((await action(owner,select)).status,409);
+      const selected=(await (await list(professional,type,type)).json()).offers.find(x=>x.id===id);
+      assert.deepEqual(selected,{id,state:'selected'});
+      const ownerSelected=(await (await list(owner,type,'company')).json()).offers.find(x=>x.id===id);
+      assert.equal(ownerSelected.selected,fixtureAccounts[index].id);
+    }
+    for (const cookie of [owner,other,driver,helper,truck]) {
+      assert.equal((await mutate('DELETE',{cookie})).status,200);
+      assert.equal((await list(cookie,'driver','company')).status,401);
+    }
   } finally {
     if (app.exitCode === null && app.pid) {
       try { process.kill(-app.pid,'SIGTERM'); } catch (error) { if(error.code!=='ESRCH') throw error; }
