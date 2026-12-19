@@ -9,7 +9,7 @@ const client = new pg.Client({host:'127.0.0.1', port:5432, database:'session_tes
   user:'session_test', password:'session_test', connectionTimeoutMillis:5000});
 await client.connect();
 try {
-  for (const name of ['001_auth_sessions.sql', '002_auth_accounts.sql', '003_fixture_freight_search.sql']) {
+  for (const name of ['001_auth_sessions.sql', '002_auth_accounts.sql', '003_fixture_freight_search.sql', '004_fixture_professional.sql']) {
     await client.query(await readFile(new URL('../db/migrations/' + name, import.meta.url), 'utf8'));
   }
   await seedFixtureAccounts(client);
