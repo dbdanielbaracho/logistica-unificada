@@ -33,6 +33,9 @@ jobs:
       - run: node --test tests/session-postgres-integration.test.mjs
         env:
           SESSION_TEST_POSTGRES: '1'
+      - run: node --test tests/fixture-professional-postgres-integration.test.mjs
+        env:
+          PROFESSIONAL_TEST_POSTGRES: '1'
       - run: node scripts/seed-fixture-auth.mjs
         env:
           LOGISTICA_FIXTURES: '1'
