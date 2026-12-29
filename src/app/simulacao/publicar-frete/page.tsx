@@ -3,9 +3,10 @@ import { fixtureModeEnabled } from '../../../../lib/server/fixture-session-http.
 import { fixtureOrigins, fixtureDestinations, vehicles, bodies, loads } from '../../../../lib/server/fixture-freight-search.mjs';
 import FixtureFreightPublication from './fixture-freight-publication';
 export const dynamic = 'force-dynamic';
-export default function FixtureFreightPublicationPage() {
+export default async function FixtureFreightPublicationPage({searchParams}:{searchParams:Promise<{freightId?:string|string[]}>}) {
   if (!fixtureModeEnabled(process.env)) notFound();
-  return <FixtureFreightPublication options={{
+  const {freightId}=await searchParams;
+  return <FixtureFreightPublication freightId={typeof freightId==='string'?freightId:undefined} options={{
     origins:[...fixtureOrigins],destinations:[...fixtureDestinations],vehicles:[...vehicles],bodies:[...bodies],loads:[...loads]
   }}/>;
 }
