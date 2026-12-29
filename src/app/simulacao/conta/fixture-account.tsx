@@ -63,6 +63,7 @@ export default function FixtureAccount() {
       {area && <p role="status">Acesso autorizado: {labels[area]} (simulação).</p>}
       {area === 'caminhoneiro' && <a className="tile" href="/simulacao/fretes">Buscar fretes</a>}
       {area === 'empresa' && <a className="tile" href="/simulacao/profissionais?area=empresa">Contratar profissionais</a>}
+      {area === 'empresa' && <a className="tile" href="/simulacao/publicar-frete">Publicar frete</a>}
       {area === 'motorista' && <a className="tile" href="/simulacao/profissionais?area=motorista">Buscar contratos</a>}
       {area === 'ajudante' && <a className="tile" href="/simulacao/profissionais?area=ajudante">Buscar diárias</a>}
       <button type="button" className="back" disabled={busy} onClick={leave}>Sair</button>

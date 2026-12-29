@@ -126,9 +126,33 @@ test('Next HTTP + PostgreSQL: 30 fixture accounts, professional offers, profile 
       const ownerSelected=(await (await list(owner,type,'company')).json()).offers.find(x=>x.id===id);
       assert.equal(ownerSelected.selected,fixtureAccounts[index].id);
     }
+    const publicationURL=origin+'/api/fixture/freight-publications';
+    const publicationPage=await fetch(origin+'/simulacao/publicar-frete',{signal:AbortSignal.timeout(15000)});
+    assert.equal(publicationPage.status,200);
+    assert.match(await publicationPage.text(),/Publicar frete/);
+    const publication={id:'TEST-publicacoesFrete-novo-12345678-1234-4234-8234-123456789abc',origin:'Origem fictícia',
+      destination:'Destino fictício',vehicle:'Truck',body:'Baú',loadType:'Carga completa',
+      weightVolume:'5 caixas fictícias',pickupDate:'2027-01-15',conditions:'Simulação'};
+    const pub=(cookie,body,requestOrigin=origin)=>fetch(publicationURL,{method:body?'POST':'GET',
+      headers:{origin:requestOrigin,...(cookie?{cookie}:{}),...(body?{'content-type':'application/json'}:{})},
+      ...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(15000)});
+    assert.equal((await pub(null,publication)).status,401);
+    assert.equal((await pub(driver,publication)).status,403);
+    assert.equal((await pub(owner,publication,'https://example.invalid')).status,403);
+    assert.equal((await pub(owner,{...publication,owner_id:'fixture-account-05'})).status,400);
+    const published=await pub(owner,publication);
+    assert.equal(published.status,201);
+    assert.deepEqual((await published.json()).frete,publication);
+    assert.equal((await pub(owner,publication)).status,409);
+    assert.deepEqual((await (await pub(other)).json()).fretes,[]);
+    assert.deepEqual((await (await pub(owner)).json()).fretes,[publication]);
+    const search=await searchFreight(truck);
+    assert.ok((await search.json()).fretes.some(f=>f.id===publication.id));
+    assert.equal((await searchFreight(truck,'id='+publication.id)).status,200);
     for (const cookie of [owner,other,driver,helper,truck]) {
       assert.equal((await mutate('DELETE',{cookie})).status,200);
       assert.equal((await list(cookie,'driver','company')).status,401);
+      assert.equal((await pub(cookie)).status,401);
     }
   } finally {
     if (app.exitCode === null && app.pid) {
