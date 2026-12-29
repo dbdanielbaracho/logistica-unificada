@@ -46,5 +46,18 @@ export async function checkNegotiationBrowser(origin, owner, truck, publication)
     await company.getByText('Proposta fictícia no celular',{exact:true}).waitFor()
     await button(driver,/Voltar à busca/)
     await driver.getByRole('heading',{name:'Buscar fretes'}).waitFor()
+    await company.getByRole('link',{name:'Operações',exact:true}).click()
+    await company.getByRole('heading',{name:'Minhas operações'}).waitFor()
+    await company.getByText('Propostas recebidas: 1',{exact:true}).waitFor()
+    await company.getByRole('heading',{name:'Contratos de motoristas'}).waitFor()
+    await company.getByRole('heading',{name:'Contratos de ajudantes'}).waitFor()
+    await company.getByRole('button',{name:'Abrir contrato'}).first().click()
+    await company.getByRole('heading',{name:'Contrato e execução'}).waitFor()
+    await company.getByText('Selecionado em simulação',{exact:true}).waitFor()
+    await button(company,'Voltar aos contratos')
+    await company.getByRole('link',{name:'Abrir frete',exact:true}).click()
+    await company.getByRole('heading',{name:'Propostas e negociação'}).waitFor()
+    await company.getByRole('button',{name:/Abrir proposta/}).waitFor()
+
   } finally { await browser.close() }
 }
