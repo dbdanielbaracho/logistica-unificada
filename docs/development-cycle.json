@@ -7,9 +7,74 @@
       "strategy": "chrome-duas-sessoes-com-cookie",
       "attempt": "chromium real com viewport desktop/mobile e cookies isolados",
       "evidence": [
-        {"kind":"test","ref":"https://github.com/dbdanielbaracho/logistica-unificada/pull/108#checks"},
-        {"kind":"merge","ref":"564ce50efcefd5ddec879ecd9129751ac9bcb087"},
-        {"kind":"deployment","ref":"f443e912-a657-4f90-a958-ffd624f95b52:SUCCESS"}
+        {
+          "kind": "test",
+          "ref": "https://github.com/dbdanielbaracho/logistica-unificada/pull/108#checks"
+        },
+        {
+          "kind": "merge",
+          "ref": "564ce50efcefd5ddec879ecd9129751ac9bcb087"
+        },
+        {
+          "kind": "deployment",
+          "ref": "f443e912-a657-4f90-a958-ffd624f95b52:SUCCESS"
+        }
+      ]
+    },
+    {
+      "front": "controle-execucao",
+      "date": "2026-12-29",
+      "strategy": "regra-versionada-e-teste-automatico",
+      "attempt": "node --test tests/development-cycle.test.mjs; três workflows CI e comparação do commit Railway",
+      "evidence": [
+        {
+          "kind": "test",
+          "ref": "https://github.com/dbdanielbaracho/logistica-unificada/pull/110#checks"
+        },
+        {
+          "kind": "merge",
+          "ref": "895e2f8a51c751956c1c04df374d90e98a520094"
+        },
+        {
+          "kind": "deployment",
+          "ref": "6058c2cd-57ba-4b84-973e-0a07022371bb:SUCCESS"
+        }
+      ]
+    },
+    {
+      "front": "operacoes-empresa",
+      "date": "2026-12-29",
+      "strategy": "consulta-transacional-read-only",
+      "attempt": "testes de autorização por proprietário, conexão E05/E19/E04/E15 e Chrome",
+      "evidence": [
+        {
+          "kind": "test",
+          "ref": "https://github.com/dbdanielbaracho/logistica-unificada/pull/109#checks"
+        },
+        {
+          "kind": "merge",
+          "ref": "1affacd24a72d6aded3fc9ad9c37ac488b82aaf6"
+        },
+        {
+          "kind": "deployment",
+          "ref": "4b00dc99-4218-4ea3-b903-8f1cb1bcd204:SUCCESS"
+        }
+      ]
+    },
+    {
+      "front": "isolamento-producao",
+      "date": "2026-12-29",
+      "strategy": "reutilizar-dois-jobs-de-monitoramento",
+      "attempt": "corrigir conflito de contrato de workflow; adicionar verificação no job independente existente; 12 testes locais aprovados",
+      "evidence": [
+        {
+          "kind": "code",
+          "ref": "e7cb76f55bda254823ed9599df39f13f582fb2e3"
+        },
+        {
+          "kind": "test",
+          "ref": "https://github.com/dbdanielbaracho/logistica-unificada/actions/runs/52629781648"
+        }
       ]
     }
   ],
@@ -25,6 +90,17 @@
       "next": "Monitorar novos deploys e smoke após merges.",
       "status": "resolved",
       "resolution": "Railway f443e912-a657-4f90-a958-ffd624f95b52 SUCCESS no SHA 564ce50efcefd5ddec879ecd9129751ac9bcb087."
+    },
+    {
+      "id": "PR111-CI",
+      "front": "isolamento-producao",
+      "owner": "integracao",
+      "firstSeen": "2026-12-29",
+      "reviewBy": "2026-12-29",
+      "hypothesis": "Novo terceiro job violou contrato dos dois jobs existentes no monitor externo.",
+      "attempt": "Reutilizar os dois jobs existentes, etapa always(), executar os 12 testes relevantes.",
+      "next": "Confirmar novo CI e produção; se falhar ler logs primários e corrigir.",
+      "status": "open"
     }
   ]
 }
