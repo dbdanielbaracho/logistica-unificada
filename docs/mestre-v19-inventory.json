@@ -695,11 +695,12 @@
       "status": "pending",
       "partialEvidence": {
         "scope": "simulacao",
-        "pr": 107,
-        "commit": "f23699e8bdb5d65c1b5db0851733675244a9e7b4",
+        "pr": 108,
+        "commit": "564ce50efcefd5ddec879ecd9129751ac9bcb087",
         "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
         "source": "src/app/simulacao/fixture-freight-negotiation.tsx",
-        "limit": "Somente propostas fictícias, sem aceite, criação de viagem ou pagamento."
+        "limit": "Interação Chrome com duas sessões fictícias, histórico e retorno à busca; sem aceite comercial, viagem ou pagamento.",
+        "ci": "Quality gates, PostgreSQL fixture freight search e PostgreSQL session integration: SUCCESS"
       }
     },
     {
@@ -727,11 +728,12 @@
       "status": "pending",
       "partialEvidence": {
         "scope": "simulacao",
-        "pr": 107,
-        "commit": "f23699e8bdb5d65c1b5db0851733675244a9e7b4",
+        "pr": 108,
+        "commit": "564ce50efcefd5ddec879ecd9129751ac9bcb087",
         "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
         "source": "src/app/simulacao/fixture-freight-negotiation.tsx",
-        "limit": "Somente propostas fictícias, sem aceite, criação de viagem ou pagamento."
+        "limit": "Interação Chrome com duas sessões fictícias, histórico e retorno à busca; sem aceite comercial, viagem ou pagamento.",
+        "ci": "Quality gates, PostgreSQL fixture freight search e PostgreSQL session integration: SUCCESS"
       }
     },
     {
@@ -1135,11 +1137,12 @@
       "status": "pending",
       "partialEvidence": {
         "scope": "simulacao",
-        "pr": 107,
-        "commit": "f23699e8bdb5d65c1b5db0851733675244a9e7b4",
+        "pr": 108,
+        "commit": "564ce50efcefd5ddec879ecd9129751ac9bcb087",
         "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
         "source": "src/app/simulacao/fixture-freight-negotiation.tsx",
-        "limit": "Somente propostas fictícias, sem aceite, criação de viagem ou pagamento."
+        "limit": "Interação Chrome com duas sessões fictícias, histórico e retorno à busca; sem aceite comercial, viagem ou pagamento.",
+        "ci": "Quality gates, PostgreSQL fixture freight search e PostgreSQL session integration: SUCCESS"
       }
     },
     {
@@ -1151,11 +1154,12 @@
       "status": "pending",
       "partialEvidence": {
         "scope": "simulacao",
-        "pr": 97,
-        "test": "tests/fixture-freight-http.test.mjs; tests/fixture-session-next.test.mjs",
-        "limit": "Interface de retorno implementada; sem teste de clique E2E nem homologação",
-        "commit": "0fb24c32e46c97416838753dca5a54e098ed19a3",
-        "ci": "Quality gates #204 SUCCESS; PostgreSQL session integration #44 SUCCESS; PostgreSQL fixture freight search #3 SUCCESS"
+        "pr": 108,
+        "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
+        "limit": "Interação Chrome com duas sessões fictícias, histórico e retorno à busca; sem aceite comercial, viagem ou pagamento.",
+        "commit": "564ce50efcefd5ddec879ecd9129751ac9bcb087",
+        "ci": "Quality gates, PostgreSQL fixture freight search e PostgreSQL session integration: SUCCESS",
+        "source": "src/app/simulacao/fretes/fixture-freight-search.tsx"
       }
     },
     {
