@@ -29,3 +29,18 @@
 - Não expor segredos, credenciais, dados reais de pessoas, tokens ou URLs internas no repositório público.
 - Usar branches e PRs para futuras mudanças de negócio, preferindo testes automatizados e revisão antes de merge.
 - Se Documento Mestre não estiver materializado neste repositório, solicitar ou ler a versão controlada antes de construir novas funcionalidades de negócio. **Este AGENTS.md não substitui o Documento Mestre.**
+
+## Execução contínua e controle de bloqueios — determinação de 29/12/2026
+
+As dez diretrizes do proprietário são obrigatórias e complementam a fonte da verdade. O procedimento e o registro único estão em [docs/development-execution.md](docs/development-execution.md) e [docs/development-cycle.json](docs/development-cycle.json).
+
+1. Detectar preventivamente dependências, risco de integração, CI, ambiente, acesso, segurança e prazo antes de iniciar cada frente.
+2. Investigar e corrigir a causa raiz com evidência primária; preservar cobertura obrigatória.
+3. Após dois ciclos consecutivos sem evidência nova na mesma frente, mudar efetivamente o método no próprio ciclo e registrar hipótese e alternativa.
+4. Não repetir comandos, consultas ou reruns idênticos que falharam sem mudança verificável; se bloqueado, executar outra frente independente no mesmo ciclo.
+5. Executar frentes independentes em paralelo quando disponíveis, com propriedade explícita de arquivos/PR, integração coordenada e revisão de conflitos.
+6. Priorizar pendências de integração acumuladas e caminho crítico; não empilhar PRs dependentes. Integrar só com SHA conferido, gates verdes e deploy acompanhado.
+7. Executar `node scripts/check-development-cycle.mjs` e `node --test tests/development-cycle.test.mjs tests/mestre-progress.test.mjs` em cada ciclo, atualizar o registro e corrigir alertas. O CI não substitui o acompanhamento de blockers.
+8. Relatar contagens e percentuais reais por perfil: evidência técnica parcial, homologação, restante e desconhecido, separadamente; nunca igualar deploy saudável a produto concluído.
+9. Centralizar decisões, responsáveis, bloqueios, hipóteses, evidências, testes e PRs no GitHub. Evitar documentos duplicados; registrar o delta e os critérios de desbloqueio.
+10. Continuar autonomamente por ciclos até conclusão integral do Mestre, sem novo comando; solicitar intervenção somente em dependência externa comprovadamente indelegável. Nenhuma ativação comercial sem homologação.
