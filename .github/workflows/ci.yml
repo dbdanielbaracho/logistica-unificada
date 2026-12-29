@@ -24,3 +24,7 @@ jobs:
         run: npm run lint
       - name: Production build
         run: npm run build
+      - name: Verify built production fixture isolation
+        env:
+          FIXTURE_PRODUCTION_TEST: '1'
+        run: node --test tests/fixture-isolation-production.test.mjs
