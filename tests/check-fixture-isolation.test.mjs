@@ -90,11 +90,13 @@ test('isolation cannot disappear from production build or either external monito
   const gate=ci.indexOf('run: node --test tests/fixture-isolation-production.test.mjs');
   assert.ok(gate>ci.indexOf('run: npm run build') && ci.indexOf('run: npm run build')>=0);
   assert.match(ci,/FIXTURE_PRODUCTION_TEST: '1'/);
-  const job=external.split('\n  fixture-isolation:')[1];
-  assert.ok(job);
-  assert.match(job,/fail-fast: false/);
-  assert.match(job,/https:\/\/lu\.predibeacon\.com/);
-  assert.match(job,/https:\/\/logistica-web-production-cfbeefaa\.up\.railway\.app/);
-  assert.match(job,/run: node scripts\/check-fixture-isolation\.mjs/);
-  assert.doesNotMatch(job,/secrets\./);
+  const jobs=external.split(/^  (?=[a-z][a-z-]*-health:\s*$)/m).slice(1);
+  assert.equal(jobs.length,2);
+  assert.match(jobs[0],/https:\/\/logistica-web-production-cfbeefaa\.up\.railway\.app/);
+  assert.match(jobs[1],/https:\/\/lu\.predibeacon\.com/);
+  for(const job of jobs){
+    assert.match(job,/if: always\(\)/);
+    assert.equal((job.match(/run: node scripts\/check-fixture-isolation\.mjs/g)||[]).length,1);
+    assert.doesNotMatch(job,/secrets\./);
+  }
 });
