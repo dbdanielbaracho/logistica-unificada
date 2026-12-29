@@ -6,7 +6,7 @@ const blank={origin:'',destination:'',vehicle:'',body:'',loadType:'',weightVolum
 type Draft=typeof blank;
 type Publication=Omit<Draft,'weightVolume'|'pickupDate'|'conditions'>&{id:string,weightVolume:string|null,pickupDate:string|null,conditions:string|null};
 const endpoint='/api/fixture/freight-publications';
-export default function FixtureFreightPublication({options}:{options:Options}){
+export default function FixtureFreightPublication({options,freightId}:{options:Options;freightId?:string}){
   const [negotiation,setNegotiation]=useState<Publication|null>(null);
   const [draft,setDraft]=useState<Draft>(blank);
   const [id,setId]=useState('');
@@ -21,10 +21,17 @@ export default function FixtureFreightPublication({options}:{options:Options}){
     fetch(endpoint,{cache:'no-store'}).then(async r=>{
       if(!r.ok)throw Error('Entre com uma conta fictícia de empresa.');
       const data=await r.json();
-      if(active){setMine(data.fretes);setAuthorized(true);}
+      if(active){
+        setMine(data.fretes);setAuthorized(true);
+        if(freightId){
+          const selected:Publication|undefined=data.fretes.find((p:Publication)=>p.id===freightId);
+          if(selected)setNegotiation(selected);
+          else setMessage('Frete fictício indisponível para esta conta.');
+        }
+      }
     }).catch(e=>{if(active)setMessage(e.message);}).finally(()=>{if(active)setBusy(false);});
     return ()=>{active=false;};
-  },[]);
+  },[freightId]);
   const choices:[keyof Draft,string,string[]][]=[
     ['origin','Origem',options.origins],['destination','Destino',options.destinations],
     ['loadType','Tipo de carga',options.loads],['vehicle','Tipo de veículo',options.vehicles],['body','Carroceria',options.bodies]];
@@ -47,6 +54,7 @@ export default function FixtureFreightPublication({options}:{options:Options}){
   if(negotiation)return <main className="shell"><section className="panel">
     <h1>Propostas e negociação</h1>
     <FixtureFreightNegotiation freight={negotiation} role="empresa" onBack={()=>setNegotiation(null)} />
+    <a className="tile" href="/simulacao/operacoes">Operações</a>
     <a className="back" href="/simulacao/conta">Voltar ao painel</a>
   </section></main>;
   return <main className="shell"><section className="panel">
