@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "cycles": [
+    {
+      "front": "negociacao-fretes",
+      "date": "2026-12-29",
+      "strategy": "chrome-duas-sessoes-com-cookie",
+      "attempt": "chromium real com viewport desktop/mobile e cookies isolados",
+      "evidence": [
+        {"kind":"test","ref":"https://github.com/dbdanielbaracho/logistica-unificada/pull/108#checks"},
+        {"kind":"merge","ref":"564ce50efcefd5ddec879ecd9129751ac9bcb087"},
+        {"kind":"deployment","ref":"f443e912-a657-4f90-a958-ffd624f95b52:SUCCESS"}
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "id": "PR108-DEPLOY",
+      "front": "negociacao-fretes",
+      "owner": "coordenacao",
+      "firstSeen": "2026-12-29",
+      "reviewBy": "2026-12-29",
+      "hypothesis": "Implantação do SHA integrado ainda não confirmada.",
+      "attempt": "Railway list deployments por projeto e comparação SHA",
+      "next": "Monitorar novos deploys e smoke após merges.",
+      "status": "resolved",
+      "resolution": "Railway f443e912-a657-4f90-a958-ffd624f95b52 SUCCESS no SHA 564ce50efcefd5ddec879ecd9129751ac9bcb087."
+    }
+  ]
+}
