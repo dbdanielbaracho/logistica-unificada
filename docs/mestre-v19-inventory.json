@@ -692,7 +692,15 @@
       "screen": "E04",
       "action": "Abrir proposta",
       "destination": "E05",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 107,
+        "commit": "f23699e8bdb5d65c1b5db0851733675244a9e7b4",
+        "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
+        "source": "src/app/simulacao/fixture-freight-negotiation.tsx",
+        "limit": "Somente propostas fictícias, sem aceite, criação de viagem ou pagamento."
+      }
     },
     {
       "id": "E04-02",
@@ -716,7 +724,15 @@
       "screen": "E05",
       "action": "Voltar às propostas",
       "destination": "E04",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 107,
+        "commit": "f23699e8bdb5d65c1b5db0851733675244a9e7b4",
+        "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
+        "source": "src/app/simulacao/fixture-freight-negotiation.tsx",
+        "limit": "Somente propostas fictícias, sem aceite, criação de viagem ou pagamento."
+      }
     },
     {
       "id": "E05-02",
@@ -1116,7 +1132,15 @@
       "screen": "C03",
       "action": "Negociar / contato",
       "destination": "C04",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 107,
+        "commit": "f23699e8bdb5d65c1b5db0851733675244a9e7b4",
+        "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
+        "source": "src/app/simulacao/fixture-freight-negotiation.tsx",
+        "limit": "Somente propostas fictícias, sem aceite, criação de viagem ou pagamento."
+      }
     },
     {
       "id": "C03-02",
@@ -1148,7 +1172,15 @@
       "screen": "C04",
       "action": "Buscar fretes",
       "destination": "C02",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 107,
+        "commit": "f23699e8bdb5d65c1b5db0851733675244a9e7b4",
+        "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
+        "source": "src/app/simulacao/fixture-freight-negotiation.tsx",
+        "limit": "Somente propostas fictícias, sem aceite, criação de viagem ou pagamento."
+      }
     },
     {
       "id": "C05-01",
