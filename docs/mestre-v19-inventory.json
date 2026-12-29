@@ -742,7 +742,16 @@
       "screen": "E05",
       "action": "Operações",
       "destination": "E19",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 109,
+        "commit": "1affacd24a72d6aded3fc9ad9c37ac488b82aaf6",
+        "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
+        "source": "src/app/simulacao/operacoes/fixture-operations.tsx",
+        "ci": "Quality gates, PostgreSQL fixture freight search e PostgreSQL session integration: SUCCESS",
+        "limit": "Navegação e consulta de operações próprias via Next, PostgreSQL e Chrome. E15 apenas consulta de contratos selecionados; sem execução, aceite comercial, viagem ou pagamento."
+      }
     },
     {
       "id": "E06-01",
@@ -950,7 +959,16 @@
       "screen": "E15",
       "action": "Contratos",
       "destination": "E19",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 109,
+        "commit": "1affacd24a72d6aded3fc9ad9c37ac488b82aaf6",
+        "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
+        "source": "src/app/simulacao/operacoes/fixture-operations.tsx",
+        "ci": "Quality gates, PostgreSQL fixture freight search e PostgreSQL session integration: SUCCESS",
+        "limit": "Navegação e consulta de operações próprias via Next, PostgreSQL e Chrome. E15 apenas consulta de contratos selecionados; sem execução, aceite comercial, viagem ou pagamento."
+      }
     },
     {
       "id": "E16-01",
@@ -1022,7 +1040,16 @@
       "screen": "E19",
       "action": "Abrir frete",
       "destination": "E04",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 109,
+        "commit": "1affacd24a72d6aded3fc9ad9c37ac488b82aaf6",
+        "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
+        "source": "src/app/simulacao/operacoes/fixture-operations.tsx",
+        "ci": "Quality gates, PostgreSQL fixture freight search e PostgreSQL session integration: SUCCESS",
+        "limit": "Navegação e consulta de operações próprias via Next, PostgreSQL e Chrome. E15 apenas consulta de contratos selecionados; sem execução, aceite comercial, viagem ou pagamento."
+      }
     },
     {
       "id": "E19-02",
@@ -1030,7 +1057,16 @@
       "screen": "E19",
       "action": "Abrir contrato",
       "destination": "E15",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 109,
+        "commit": "1affacd24a72d6aded3fc9ad9c37ac488b82aaf6",
+        "test": "tests/fixture-session-next.test.mjs; tests/fixture-negotiation-browser.mjs",
+        "source": "src/app/simulacao/operacoes/fixture-operations.tsx",
+        "ci": "Quality gates, PostgreSQL fixture freight search e PostgreSQL session integration: SUCCESS",
+        "limit": "Navegação e consulta de operações próprias via Next, PostgreSQL e Chrome. E15 apenas consulta de contratos selecionados; sem execução, aceite comercial, viagem ou pagamento."
+      }
     },
     {
       "id": "E19-03",
