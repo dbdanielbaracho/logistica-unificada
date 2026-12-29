@@ -564,7 +564,15 @@
       "screen": "E01",
       "action": "Publicar frete",
       "destination": "E02",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 104,
+        "commit": "08684fd1da9a2920ceafdbe02bcab955faa72865",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/conta/fixture-account.tsx",
+        "limit": "Fluxo fictício de publicação; teste HTTP não comprova cliques nem homologação."
+      }
     },
     {
       "id": "E01-02",
@@ -620,7 +628,15 @@
       "screen": "E02",
       "action": "Revisar anúncio",
       "destination": "E03",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 104,
+        "commit": "08684fd1da9a2920ceafdbe02bcab955faa72865",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/publicar-frete/fixture-freight-publication.tsx",
+        "limit": "Fluxo fictício de publicação; teste HTTP não comprova cliques nem homologação."
+      }
     },
     {
       "id": "E02-02",
@@ -628,7 +644,15 @@
       "screen": "E02",
       "action": "Cancelar",
       "destination": "E01",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 104,
+        "commit": "08684fd1da9a2920ceafdbe02bcab955faa72865",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/publicar-frete/fixture-freight-publication.tsx",
+        "limit": "Fluxo fictício de publicação; teste HTTP não comprova cliques nem homologação."
+      }
     },
     {
       "id": "E03-01",
@@ -636,7 +660,15 @@
       "screen": "E03",
       "action": "Publicar frete",
       "destination": "E04",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 104,
+        "commit": "08684fd1da9a2920ceafdbe02bcab955faa72865",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/publicar-frete/fixture-freight-publication.tsx",
+        "limit": "Fluxo fictício de publicação; teste HTTP não comprova cliques nem homologação."
+      }
     },
     {
       "id": "E03-02",
@@ -644,7 +676,15 @@
       "screen": "E03",
       "action": "Editar dados",
       "destination": "E02",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 104,
+        "commit": "08684fd1da9a2920ceafdbe02bcab955faa72865",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/publicar-frete/fixture-freight-publication.tsx",
+        "limit": "Fluxo fictício de publicação; teste HTTP não comprova cliques nem homologação."
+      }
     },
     {
       "id": "E04-01",
@@ -660,7 +700,15 @@
       "screen": "E04",
       "action": "Voltar ao painel",
       "destination": "E01",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 104,
+        "commit": "08684fd1da9a2920ceafdbe02bcab955faa72865",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/publicar-frete/fixture-freight-publication.tsx",
+        "limit": "Fluxo fictício de publicação; teste HTTP não comprova cliques nem homologação."
+      }
     },
     {
       "id": "E05-01",
@@ -740,7 +788,15 @@
       "screen": "E09",
       "action": "Publicar contrato",
       "destination": "E10",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 102,
+        "commit": "28fe9290f1d74818aa114f5d477a57f78ceb8886",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/profissionais/fixture-professionals.tsx",
+        "limit": "Ofertas sintéticas em interface compartilhada; não representa contrato, pagamento ou aceite comercial."
+      }
     },
     {
       "id": "E09-02",
@@ -772,7 +828,15 @@
       "screen": "E11",
       "action": "Selecionar profissional",
       "destination": "E15",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 102,
+        "commit": "28fe9290f1d74818aa114f5d477a57f78ceb8886",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/profissionais/fixture-professionals.tsx",
+        "limit": "Ofertas sintéticas em interface compartilhada; não representa contrato, pagamento ou aceite comercial."
+      }
     },
     {
       "id": "E11-02",
@@ -804,7 +868,15 @@
       "screen": "E13",
       "action": "Publicar solicitação",
       "destination": "E14",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 102,
+        "commit": "28fe9290f1d74818aa114f5d477a57f78ceb8886",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/profissionais/fixture-professionals.tsx",
+        "limit": "Ofertas sintéticas em interface compartilhada; não representa contrato, pagamento ou aceite comercial."
+      }
     },
     {
       "id": "E13-02",
@@ -820,7 +892,15 @@
       "screen": "E14",
       "action": "Selecionar",
       "destination": "E15",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 102,
+        "commit": "28fe9290f1d74818aa114f5d477a57f78ceb8886",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/profissionais/fixture-professionals.tsx",
+        "limit": "Ofertas sintéticas em interface compartilhada; não representa contrato, pagamento ou aceite comercial."
+      }
     },
     {
       "id": "E14-02",
@@ -1156,7 +1236,15 @@
       "screen": "M03",
       "action": "Candidatar-se",
       "destination": "M04",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 102,
+        "commit": "28fe9290f1d74818aa114f5d477a57f78ceb8886",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/profissionais/fixture-professionals.tsx",
+        "limit": "Ofertas sintéticas em interface compartilhada; não representa contrato, pagamento ou aceite comercial."
+      }
     },
     {
       "id": "M03-02",
@@ -1268,7 +1356,15 @@
       "screen": "H03",
       "action": "Candidatar-se",
       "destination": "H04",
-      "status": "pending"
+      "status": "pending",
+      "partialEvidence": {
+        "scope": "simulacao",
+        "pr": 102,
+        "commit": "28fe9290f1d74818aa114f5d477a57f78ceb8886",
+        "test": "tests/fixture-session-next.test.mjs",
+        "source": "src/app/simulacao/profissionais/fixture-professionals.tsx",
+        "limit": "Ofertas sintéticas em interface compartilhada; não representa contrato, pagamento ou aceite comercial."
+      }
     },
     {
       "id": "H03-02",
