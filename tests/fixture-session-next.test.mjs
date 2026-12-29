@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fixtureAccounts } from './fixtures/auth-accounts.mjs';
 
-test('Next HTTP + PostgreSQL: 30 fixture accounts, professional offers, profile authorization and revocation', {
+test('Next HTTP + PostgreSQL: 30 fixture accounts, professional offers, freight negotiations, profile authorization and revocation', {
   skip: process.env.FIXTURE_NEXT_TEST !== '1', timeout: 180000
 }, async () => {
   const port = 3100;
@@ -149,10 +149,62 @@ test('Next HTTP + PostgreSQL: 30 fixture accounts, professional offers, profile 
     const search=await searchFreight(truck);
     assert.ok((await search.json()).fretes.some(f=>f.id===publication.id));
     assert.equal((await searchFreight(truck,'id='+publication.id)).status,200);
-    for (const cookie of [owner,other,driver,helper,truck]) {
+    // C04 and E05 share a private, persistent conversation about the published freight.
+    const negotiations=origin+'/api/fixture/freight-negotiations';
+    const inbox=cookie=>fetch(negotiations+'?'+new URLSearchParams({freightId:publication.id}),
+      {headers:cookie?{cookie}:{},signal:AbortSignal.timeout(15000)});
+    const send=(cookie,body,requestOrigin=origin)=>fetch(negotiations,{method:'POST',
+      headers:{origin:requestOrigin,'content-type':'application/json',...(cookie?{cookie}:{})},
+      body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+    async function messages(cookie) {
+      const response=await inbox(cookie);
+      assert.equal(response.status,200);
+      const payload=await response.json();
+      assert.equal(payload.simulacao,true);
+      return payload.messages;
+    }
+    const secondTruck=await loginRole(5);
+    const proposal={id:crypto.randomUUID(),freightId:publication.id,threadId:null,
+      priceCents:125000,conditions:'Coleta fictícia'};
+    assert.equal((await inbox(null)).status,401);
+    assert.equal((await send(null,proposal)).status,401);
+    assert.equal((await send(truck,proposal,'https://example.invalid')).status,403);
+    assert.equal((await send(helper,proposal)).status,403);
+    assert.equal((await inbox(driver)).status,403);
+    assert.equal((await send(truck,{...proposal,priceCents:0})).status,400);
+    assert.deepEqual(await messages(owner),[]);
+    const created=await send(truck,proposal);
+    assert.equal(created.status,201);
+    const first=await created.json();
+    assert.equal(first.simulacao,true);
+    assert.equal(first.message.id,proposal.id);
+    assert.equal(first.message.author,'caminhoneiro');
+    assert.equal(first.message.priceCents,proposal.priceCents);
+    assert.equal(first.message.freightId,publication.id);
+    const {threadId}=first.message;
+    assert.ok(threadId);
+    assert.equal((await send(truck,proposal)).status,200);
+    assert.equal((await send(truck,{...proposal,priceCents:125001})).status,409);
+    assert.deepEqual(await messages(owner),[first.message]);
+    assert.deepEqual(await messages(secondTruck),[]);
+    assert.equal((await inbox(other)).status,403);
+    const reply={id:crypto.randomUUID(),freightId:publication.id,threadId,
+      priceCents:null,conditions:'Condições fictícias revisadas'};
+    assert.equal((await send(other,reply)).status,403);
+    assert.equal((await send(secondTruck,reply)).status,404);
+    const answered=await send(owner,reply);
+    assert.equal(answered.status,201);
+    const second=(await answered.json()).message;
+    assert.equal(second.author,'empresa');
+    assert.equal(second.threadId,threadId);
+    assert.equal(second.conditions,reply.conditions);
+    assert.deepEqual(await messages(truck),[first.message,second]);
+    assert.deepEqual(await messages(secondTruck),[]);
+    for (const cookie of [owner,other,driver,helper,truck,secondTruck]) {
       assert.equal((await mutate('DELETE',{cookie})).status,200);
       assert.equal((await list(cookie,'driver','company')).status,401);
       assert.equal((await pub(cookie)).status,401);
+      assert.equal((await inbox(cookie)).status,401);
     }
   } finally {
     if (app.exitCode === null && app.pid) {

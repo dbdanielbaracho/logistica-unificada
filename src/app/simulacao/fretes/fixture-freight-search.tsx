@@ -1,10 +1,12 @@
 'use client';
+import FixtureFreightNegotiation from '../fixture-freight-negotiation';
 import { useState, type FormEvent } from 'react';
 type Freight={id:string; origin:string; destination:string; vehicle:string; body:string; loadType:string; distanceKm?:number; simulacao:boolean};
 type Options={origins:string[];destinations:string[];vehicles:string[];bodies:string[];loads:string[]};
 const endpoint='/api/fixture/freights';
 
 export default function FixtureFreightSearch({options}:{options:Options}) {
+  const [negotiating,setNegotiating]=useState(false);
   const [results,setResults]=useState<Freight[]|null>(null);
   const [detail,setDetail]=useState<Freight|null>(null);
   const [busy,setBusy]=useState(false);
@@ -42,13 +44,20 @@ export default function FixtureFreightSearch({options}:{options:Options}) {
   return <main className="shell"><section className="panel">
     <a className="back" href="/simulacao/conta">← Minha conta</a>
     <p className="notice">Simulação isolada. Todos os fretes e locais são fictícios; nenhuma negociação ou contratação real.</p>
+    {negotiating&&detail?<><h1>Negociação de frete</h1>
+      <FixtureFreightNegotiation freight={detail} role="caminhoneiro" onBack={()=>{setNegotiating(false);setDetail(null);}} />
+    </>:<>
     <h1>{detail?'Detalhes do frete':'Buscar fretes'}</h1>
     {message&&<p role="alert">{message}</p>}
     {detail?<><dl>
       <dt>Origem</dt><dd>{detail.origin}</dd><dt>Destino</dt><dd>{detail.destination}</dd>
       <dt>Veículo</dt><dd>{detail.vehicle}</dd><dt>Carroceria</dt><dd>{detail.body}</dd>
       <dt>Tipo de carga</dt><dd>{detail.loadType}</dd>
-    </dl><button type="button" className="back" disabled={busy} onClick={()=>setDetail(null)}>← Voltar à busca</button></>:<>
+    </dl>
+      {detail.id.startsWith('TEST-publicacoesFrete-novo-')?
+        <button type="button" className="tile" disabled={busy} onClick={()=>setNegotiating(true)}>Negociar / contato</button>:
+        <p>Este exemplo não tem empresa anunciante. Selecione um frete publicado na simulação para negociar.</p>}
+      <button type="button" className="back" disabled={busy} onClick={()=>setDetail(null)}>← Voltar à busca</button></>:<>
       <form onSubmit={submit}><div className="grid">
         {field('origem','Origem',options.origins,true)}{field('destino','Destino (opcional)',options.destinations)}
         {field('raio','Raio em km',['50','100','200'])}
@@ -61,6 +70,7 @@ export default function FixtureFreightSearch({options}:{options:Options}) {
           <strong>{f.origin} → {f.destination}</strong><span>{f.vehicle} · {f.body} · {f.loadType}</span>
           <span>{f.distanceKm?.toLocaleString('pt-BR')} km de distância simulada · Ver frete</span>
         </button>)}</div></>}
+    </>}
     </>}
   </section></main>;
 }
