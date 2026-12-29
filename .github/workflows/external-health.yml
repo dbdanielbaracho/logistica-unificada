@@ -55,3 +55,24 @@ jobs:
         env:
           SMOKE_BASE_URL: https://lu.predibeacon.com
         run: node scripts/check-public-sensitive-paths.mjs
+  fixture-isolation:
+    name: Verify public fixture isolation (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: Railway
+            url: https://logistica-web-production-cfbeefaa.up.railway.app
+          - target: Custom domain
+            url: https://lu.predibeacon.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify fixture routes are inaccessible in production
+        env:
+          SMOKE_BASE_URL: ${{ matrix.url }}
+        run: node scripts/check-fixture-isolation.mjs
