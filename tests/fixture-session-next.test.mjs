@@ -200,6 +200,10 @@ test('Next HTTP + PostgreSQL: 30 fixture accounts, professional offers, freight 
     assert.equal(second.conditions,reply.conditions);
     assert.deepEqual(await messages(truck),[first.message,second]);
     assert.deepEqual(await messages(secondTruck),[]);
+    if (process.env.GITHUB_ACTIONS === "true" || process.env.FIXTURE_BROWSER_TEST === "1") {
+      const {checkNegotiationBrowser}=await import("./fixture-negotiation-browser.mjs");
+      await checkNegotiationBrowser(origin,owner,truck,publication);
+    }
     for (const cookie of [owner,other,driver,helper,truck,secondTruck]) {
       assert.equal((await mutate('DELETE',{cookie})).status,200);
       assert.equal((await list(cookie,'driver','company')).status,401);
