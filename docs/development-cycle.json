@@ -74,6 +74,14 @@
         {
           "kind": "test",
           "ref": "https://github.com/dbdanielbaracho/logistica-unificada/actions/runs/52629781648"
+        },
+        {
+          "kind": "test",
+          "ref": "https://github.com/dbdanielbaracho/logistica-unificada/pull/111#checks"
+        },
+        {
+          "kind": "merge",
+          "ref": "7743ce528c7168d18ce36ffa3344a5598de2b56f"
         }
       ]
     }
@@ -99,8 +107,9 @@
       "reviewBy": "2026-12-29",
       "hypothesis": "Novo terceiro job violou contrato dos dois jobs existentes no monitor externo.",
       "attempt": "Reutilizar os dois jobs existentes, etapa always(), executar os 12 testes relevantes.",
-      "next": "Confirmar novo CI e produção; se falhar ler logs primários e corrigir.",
-      "status": "open"
+      "next": "Confirmar deploy Railway do merge e monitor externo.",
+      "status": "resolved",
+      "resolution": "PR #111: três workflows SUCCESS após correção; gate Quality confirmou 12/12 HTTP 404 no build Next de produção. Merge 7743ce528c7168d18ce36ffa3344a5598de2b56f."
     }
   ]
 }
