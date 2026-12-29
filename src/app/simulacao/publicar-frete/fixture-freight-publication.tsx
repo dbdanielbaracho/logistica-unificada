@@ -1,4 +1,5 @@
 'use client';
+import FixtureFreightNegotiation from '../fixture-freight-negotiation';
 import {useEffect,useState} from 'react';
 type Options={origins:string[],destinations:string[],vehicles:string[],bodies:string[],loads:string[]};
 const blank={origin:'',destination:'',vehicle:'',body:'',loadType:'',weightVolume:'',pickupDate:'',conditions:''};
@@ -6,6 +7,7 @@ type Draft=typeof blank;
 type Publication=Omit<Draft,'weightVolume'|'pickupDate'|'conditions'>&{id:string,weightVolume:string|null,pickupDate:string|null,conditions:string|null};
 const endpoint='/api/fixture/freight-publications';
 export default function FixtureFreightPublication({options}:{options:Options}){
+  const [negotiation,setNegotiation]=useState<Publication|null>(null);
   const [draft,setDraft]=useState<Draft>(blank);
   const [id,setId]=useState('');
   const [step,setStep]=useState<'form'|'review'|'published'>('form');
@@ -42,6 +44,11 @@ export default function FixtureFreightPublication({options}:{options:Options}){
       const data=await response.json();setPublished(data.frete);setMine(prev=>[...prev,data.frete]);setStep('published');
     }catch(e){setMessage(e instanceof Error?e.message:'Publicação indisponível.');}finally{setBusy(false);}
   }
+  if(negotiation)return <main className="shell"><section className="panel">
+    <h1>Propostas e negociação</h1>
+    <FixtureFreightNegotiation freight={negotiation} role="empresa" onBack={()=>setNegotiation(null)} />
+    <a className="back" href="/simulacao/conta">Voltar ao painel</a>
+  </section></main>;
   return <main className="shell"><section className="panel">
     <h1>{step==='form'?'Publicar frete':step==='review'?'Revisar anúncio':'Frete publicado'}</h1>
     <p className="notice">Simulação isolada. Use apenas dados fictícios. Nenhuma operação real, pagamento ou negociação é habilitada.</p>
@@ -56,8 +63,10 @@ export default function FixtureFreightPublication({options}:{options:Options}){
     {step==='review'&&<><dl>{choices.map(([key,label])=><div key={key}><dt>{label}</dt><dd>{draft[key]}</dd></div>)}<dt>Peso / volume</dt><dd>{draft.weightVolume||'Não informado'}</dd><dt>Data de coleta</dt><dd>{draft.pickupDate||'Não informada'}</dd><dt>Condições do frete</dt><dd>{draft.conditions||'Não informadas'}</dd></dl>
     <button className="tile" type="button" disabled={busy} onClick={publish}>{busy?'Publicando…':'Publicar frete'}</button>
     <button className="tile" type="button" disabled={busy} onClick={()=>setStep('form')}>Editar dados</button></>}
-    {step==='published'&&published&&<><p role="status">Publicado na busca fictícia: {published.origin} → {published.destination}.</p><p>Propostas ainda não implementadas.</p><button className="tile" onClick={()=>{setDraft(blank);setStep('form');setMessage('');}}>Publicar outro frete</button></>}
-    <h2>Meus fretes fictícios</h2>{mine.length===0?<p>Nenhum frete publicado.</p>:<ul>{mine.map(p=><li key={p.id}>{p.origin} → {p.destination} · {p.vehicle} · {p.body}</li>)}</ul>}</>}
+    {step==='published'&&published&&<><p role="status">Publicado na busca fictícia: {published.origin} → {published.destination}.</p><button className="tile" onClick={()=>{setDraft(blank);setStep('form');setMessage('');}}>Publicar outro frete</button></>}
+    <h2>Meus fretes fictícios</h2>{mine.length===0?<p>Nenhum frete publicado.</p>:<ul>{mine.map(p=><li key={p.id}>{p.origin} → {p.destination} · {p.vehicle} · {p.body}
+      <button type="button" className="tile" disabled={busy} onClick={()=>setNegotiation(p)}>Ver propostas</button>
+    </li>)}</ul>}</>}
     <a className="back" href="/simulacao/conta">{step==='published'?'Voltar ao painel':'Cancelar e voltar ao painel'}</a>
   </section></main>;
 }
