@@ -200,6 +200,26 @@ test('Next HTTP + PostgreSQL: 30 fixture accounts, professional offers, freight 
     assert.equal(second.conditions,reply.conditions);
     assert.deepEqual(await messages(truck),[first.message,second]);
     assert.deepEqual(await messages(secondTruck),[]);
+    const operationsURL=origin+'/api/fixture/operations';
+    const operations=cookie=>fetch(operationsURL,{headers:cookie?{cookie}:{},signal:AbortSignal.timeout(15000)});
+    assert.equal((await operations(null)).status,401);
+    for(const c of [driver,helper,truck,secondTruck])assert.equal((await operations(c)).status,403);
+    const emptyOperations=await operations(other);
+    assert.equal(emptyOperations.status,200);
+    assert.deepEqual(await emptyOperations.json(),{simulacao:true,freights:[],contracts:[]});
+    const ownOperations=await operations(owner);
+    assert.equal(ownOperations.status,200);
+    assert.match(ownOperations.headers.get('cache-control'),/no-store/);
+    const own=await ownOperations.json();
+    assert.equal(own.simulacao,true);
+    assert.deepEqual(own.freights,[{id:publication.id,origin:publication.origin,destination:publication.destination,
+      vehicle:publication.vehicle,body:publication.body,proposals:1}]);
+    assert.deepEqual(own.contracts,[{kind:'driver',id:'fixture-http-driver',professional:fixtureAccounts[2].id},
+      {kind:'helper',id:'fixture-http-helper',professional:fixtureAccounts[3].id}]);
+    assert.equal((await fetch(operationsURL+'?owner='+fixtureAccounts[4].id,{headers:{cookie:owner}})).status,400);
+    const operationsPage=await fetch(origin+'/simulacao/operacoes',{signal:AbortSignal.timeout(15000)});
+    assert.equal(operationsPage.status,200);
+    assert.match(await operationsPage.text(),/Minhas operações/);
     if (process.env.GITHUB_ACTIONS === "true" || process.env.FIXTURE_BROWSER_TEST === "1") {
       const {checkNegotiationBrowser}=await import("./fixture-negotiation-browser.mjs");
       await checkNegotiationBrowser(origin,owner,truck,publication);
@@ -209,6 +229,7 @@ test('Next HTTP + PostgreSQL: 30 fixture accounts, professional offers, freight 
       assert.equal((await list(cookie,'driver','company')).status,401);
       assert.equal((await pub(cookie)).status,401);
       assert.equal((await inbox(cookie)).status,401);
+      assert.equal((await operations(cookie)).status,401);
     }
   } finally {
     if (app.exitCode === null && app.pid) {
