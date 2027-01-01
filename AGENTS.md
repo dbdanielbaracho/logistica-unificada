@@ -44,3 +44,13 @@ As dez diretrizes do proprietário são obrigatórias e complementam a fonte da 
 8. Relatar contagens e percentuais reais por perfil: evidência técnica parcial, homologação, restante e desconhecido, separadamente; nunca igualar deploy saudável a produto concluído.
 9. Centralizar decisões, responsáveis, bloqueios, hipóteses, evidências, testes e PRs no GitHub. Evitar documentos duplicados; registrar o delta e os critérios de desbloqueio.
 10. Continuar autonomamente por ciclos até conclusão integral do Mestre, sem novo comando; solicitar intervenção somente em dependência externa comprovadamente indelegável. Nenhuma ativação comercial sem homologação.
+
+## Oito frentes especializadas — determinação complementar de 29/12/2026
+
+- Coordenação: priorizar caminho crítico, distribuir tarefas, mapear dependências e reservar arquivos/branches; integrar sem duplicidade.
+- Arquitetura: contratos, integração e qualidade técnica; frontend: telas web/mobile do Mestre; backend: APIs e regras; dados: esquema, integridade, segurança e desempenho; QA: testes funcionais, integração e regressão; DevOps: CI/CD, GitHub e Railway; auditoria: produtividade, bloqueios, retrabalho e aderência ao Mestre.
+- Acionar agentes independentes somente quando efetivamente disponíveis. Registrar identificador, tarefa, início/fim, arquivos, PR/SHA, testes e resultado; comprovar sobreposição temporal antes de declarar paralelismo. Sem agentes, executar diretamente e distinguir chamadas concorrentes de agentes independentes. Não provisionar recursos pagos sem autorização.
+- Executar frentes independentes simultaneamente quando possível; dependências explícitas e propriedade exclusiva de arquivos evitam conflitos. Frente bloqueada não impede trabalho independente.
+- Medir entregas funcionais por ciclo (ações novas implementadas, integradas e testadas), separando evidência parcial e homologação; consultas e relatórios não contam como entrega funcional.
+- Auditoria deve conferir evidências independentemente quando houver agente disponível; caso contrário registrar revisão própria, sem alegar independência. Após dois ciclos estagnados mudar método no próprio ciclo.
+- Critério de pronto: requisito rastreado ao Mestre, implementação, integração, testes aprovados e validação; homologação comercial e deploy verificados separadamente. Não encerrar ciclo apenas com diagnóstico se houver ação autorizada disponível.
